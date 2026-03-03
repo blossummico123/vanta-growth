@@ -1,0 +1,1513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vanta Growth — Marketing for Staffing & Recruiting Agencies</title>
+  <meta name="description" content="Done-for-you marketing for staffing and recruiting agencies. LinkedIn, SEO, newsletters, and lead gen — all automated. More inbound. Less hustle." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black:    #070707;
+      --white:    #f4f3ef;
+      --accent:   #c9f557;
+      --accent-d: #9dbe3c;
+      --g100: #161616;
+      --g200: #242424;
+      --g300: #3a3a3a;
+      --g400: #5e5e5e;
+      --g500: #8a8a8a;
+      --g600: #b0b0b0;
+      --display: 'Syne', sans-serif;
+      --body:    'Inter', sans-serif;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: var(--body);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* GRAIN */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    /* ── SCROLL REVEAL ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+    .reveal-left {
+      opacity: 0;
+      transform: translateX(-24px);
+      transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
+    }
+    .reveal-left.visible { opacity: 1; transform: none; }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 200;
+      padding: 0 48px;
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(7,7,7,0.85);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      transition: border-color 0.3s;
+    }
+
+    .nav-logo {
+      font-family: var(--display);
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      color: var(--white);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 2px;
+    }
+    .nav-logo-dot {
+      width: 7px;
+      height: 7px;
+      background: var(--accent);
+      border-radius: 50%;
+      display: inline-block;
+      margin-left: 3px;
+      position: relative;
+      top: -3px;
+    }
+
+    .nav-center {
+      display: flex;
+      gap: 36px;
+      list-style: none;
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+    .nav-center a {
+      color: var(--g500);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      transition: color 0.2s;
+    }
+    .nav-center a:hover { color: var(--white); }
+
+    .nav-right { display: flex; align-items: center; gap: 20px; }
+
+    .nav-text {
+      font-size: 13px;
+      color: var(--g500);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-text:hover { color: var(--white); }
+
+    .nav-btn {
+      background: var(--accent);
+      color: var(--black);
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: -0.2px;
+      padding: 9px 20px;
+      text-decoration: none;
+      border-radius: 3px;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .nav-btn:hover { background: var(--accent-d); transform: translateY(-1px); }
+
+    /* hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+    }
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--white);
+      border-radius: 2px;
+      transition: all 0.3s;
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 72px; left: 0; right: 0; bottom: 0;
+      background: var(--black);
+      z-index: 190;
+      padding: 40px 32px;
+      flex-direction: column;
+      gap: 32px;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-family: var(--display);
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--g500);
+      text-decoration: none;
+      letter-spacing: -1px;
+      transition: color 0.2s;
+    }
+    .mobile-menu a:hover { color: var(--white); }
+    .mobile-menu .mobile-cta {
+      font-size: 20px;
+      color: var(--accent);
+    }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      align-items: center;
+      padding: 120px 48px 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(201,245,87,0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(201,245,87,0.035) 1px, transparent 1px);
+      background-size: 64px 64px;
+      -webkit-mask-image: radial-gradient(ellipse 70% 70% at 40% 50%, black 20%, transparent 80%);
+      mask-image: radial-gradient(ellipse 70% 70% at 40% 50%, black 20%, transparent 80%);
+    }
+
+    .hero-orb {
+      position: absolute;
+      width: 700px;
+      height: 700px;
+      background: radial-gradient(circle at center, rgba(201,245,87,0.07) 0%, transparent 65%);
+      top: 50%;
+      left: 30%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+
+    .hero-inner { position: relative; z-index: 1; max-width: 1100px; }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 36px;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.1s var(--ease) forwards;
+    }
+    .hero-eyebrow-line {
+      width: 32px;
+      height: 1px;
+      background: var(--accent);
+    }
+
+    .hero-h1 {
+      font-family: var(--display);
+      font-size: clamp(56px, 7.5vw, 108px);
+      font-weight: 800;
+      line-height: 0.95;
+      letter-spacing: -4px;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.2s var(--ease) forwards;
+    }
+
+    .hero-h1 em {
+      font-style: normal;
+      color: var(--accent);
+    }
+    .hero-h1 .stroke {
+      -webkit-text-stroke: 1.5px var(--white);
+      color: transparent;
+    }
+
+    .hero-desc {
+      margin-top: 36px;
+      font-size: 17px;
+      color: var(--g500);
+      max-width: 480px;
+      line-height: 1.75;
+      font-weight: 300;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.3s var(--ease) forwards;
+    }
+
+    .hero-actions {
+      margin-top: 52px;
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.4s var(--ease) forwards;
+    }
+
+    .btn-solid {
+      background: var(--accent);
+      color: var(--black);
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: -0.2px;
+      padding: 15px 32px;
+      text-decoration: none;
+      border-radius: 3px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-solid svg { transition: transform 0.2s; }
+    .btn-solid:hover { background: var(--accent-d); }
+    .btn-solid:hover svg { transform: translateX(3px); }
+
+    .btn-ghost {
+      color: var(--g500);
+      font-size: 14px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: color 0.2s;
+    }
+    .btn-ghost:hover { color: var(--white); }
+
+    .hero-metrics {
+      margin-top: 88px;
+      display: grid;
+      grid-template-columns: repeat(4, auto);
+      gap: 0;
+      padding-top: 48px;
+      border-top: 1px solid var(--g200);
+      width: fit-content;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.5s var(--ease) forwards;
+    }
+
+    .metric {
+      padding-right: 56px;
+      border-right: 1px solid var(--g200);
+      margin-right: 56px;
+    }
+    .metric:last-child { border-right: none; margin-right: 0; padding-right: 0; }
+
+    .metric-val {
+      font-family: var(--display);
+      font-size: 40px;
+      font-weight: 800;
+      letter-spacing: -2px;
+      line-height: 1;
+      color: var(--white);
+    }
+    .metric-val sup {
+      font-size: 18px;
+      letter-spacing: 0;
+      color: var(--accent);
+      vertical-align: super;
+    }
+    .metric-label {
+      margin-top: 6px;
+      font-size: 12px;
+      color: var(--g400);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      line-height: 1.4;
+    }
+
+    /* ── TICKER ── */
+    .ticker {
+      overflow: hidden;
+      padding: 20px 0;
+      border-top: 1px solid var(--g200);
+      border-bottom: 1px solid var(--g200);
+      background: var(--g100);
+    }
+    .ticker-track {
+      display: flex;
+      gap: 0;
+      animation: ticker 28s linear infinite;
+      width: max-content;
+    }
+    .ticker-item {
+      white-space: nowrap;
+      font-family: var(--display);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--g400);
+      padding: 0 40px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .ticker-dot {
+      width: 4px;
+      height: 4px;
+      background: var(--accent);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* ── SERVICES ── */
+    .section {
+      padding: 120px 48px;
+    }
+
+    .label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .label::before {
+      content: '';
+      display: block;
+      width: 20px;
+      height: 1px;
+      background: var(--accent);
+    }
+
+    .section-h2 {
+      font-family: var(--display);
+      font-size: clamp(36px, 4vw, 60px);
+      font-weight: 800;
+      letter-spacing: -2.5px;
+      line-height: 1.0;
+    }
+    .section-h2 .stroke {
+      -webkit-text-stroke: 1.5px var(--white);
+      color: transparent;
+    }
+
+    .services-wrap {
+      margin-top: 72px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--g200);
+      border: 1px solid var(--g200);
+    }
+
+    .svc {
+      background: var(--black);
+      padding: 52px 44px;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.35s;
+    }
+    .svc:hover { background: var(--g100); }
+
+    .svc-bar {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 2px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s var(--ease);
+    }
+    .svc:hover .svc-bar { transform: scaleX(1); }
+
+    .svc-icon {
+      width: 44px;
+      height: 44px;
+      margin-bottom: 28px;
+      color: var(--accent);
+    }
+    .svc-icon svg { width: 100%; height: 100%; }
+
+    .svc-title {
+      font-family: var(--display);
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      margin-bottom: 14px;
+    }
+
+    .svc-desc {
+      font-size: 14px;
+      color: var(--g500);
+      line-height: 1.75;
+    }
+
+    .svc-tags {
+      margin-top: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tag {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: rgba(201,245,87,0.07);
+      border: 1px solid rgba(201,245,87,0.14);
+      padding: 4px 11px;
+      border-radius: 2px;
+    }
+
+    /* ── WHY US ── */
+    .why-wrap {
+      margin-top: 72px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: var(--g200);
+    }
+
+    .why-item {
+      background: var(--g100);
+      padding: 52px 48px;
+      display: flex;
+      gap: 28px;
+      align-items: flex-start;
+    }
+
+    .why-num {
+      font-family: var(--display);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.06em;
+      flex-shrink: 0;
+      margin-top: 4px;
+    }
+
+    .why-title {
+      font-family: var(--display);
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      margin-bottom: 10px;
+    }
+    .why-text {
+      font-size: 14px;
+      color: var(--g500);
+      line-height: 1.75;
+    }
+
+    /* ── PROCESS ── */
+    .process-wrap {
+      margin-top: 72px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--g200);
+    }
+
+    .step {
+      background: var(--black);
+      padding: 52px 40px;
+    }
+
+    .step-n {
+      font-family: var(--display);
+      font-size: 80px;
+      font-weight: 800;
+      letter-spacing: -5px;
+      color: var(--g200);
+      line-height: 1;
+      margin-bottom: 28px;
+    }
+
+    .step-title {
+      font-family: var(--display);
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.4px;
+      margin-bottom: 12px;
+    }
+
+    .step-desc {
+      font-size: 14px;
+      color: var(--g500);
+      line-height: 1.75;
+    }
+
+    /* ── PRICING ── */
+    .pricing-wrap {
+      margin-top: 72px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .plan {
+      background: var(--g100);
+      border: 1px solid var(--g200);
+      padding: 52px 40px;
+      border-radius: 6px;
+      position: relative;
+      transition: border-color 0.25s, transform 0.25s;
+    }
+    .plan:hover { border-color: var(--g300); transform: translateY(-3px); }
+
+    .plan.popular {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+    .plan.popular:hover { border-color: var(--accent-d); background: var(--accent); }
+    .plan.popular, .plan.popular * { color: var(--black) !important; }
+
+    .plan-pill {
+      position: absolute;
+      top: -13px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--black);
+      color: var(--accent) !important;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 4px 18px;
+      border: 1px solid var(--accent);
+      border-radius: 100px;
+      white-space: nowrap;
+    }
+
+    .plan-name {
+      font-family: var(--display);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--g400);
+      margin-bottom: 20px;
+    }
+
+    .plan-price {
+      font-family: var(--display);
+      font-weight: 800;
+      letter-spacing: -2px;
+      line-height: 1;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: flex-start;
+      gap: 4px;
+    }
+    .plan-price-curr {
+      font-size: 22px;
+      letter-spacing: 0;
+      margin-top: 10px;
+    }
+    .plan-price-num { font-size: 56px; }
+
+    .plan-cycle {
+      font-size: 13px;
+      color: var(--g400);
+      margin-bottom: 36px;
+    }
+
+    .plan-line {
+      height: 1px;
+      background: var(--g200);
+      margin-bottom: 32px;
+    }
+    .plan.popular .plan-line { background: rgba(0,0,0,0.12); }
+
+    .plan-features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 40px;
+    }
+
+    .plan-features li {
+      font-size: 14px;
+      color: var(--g500);
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .plan-features li::before {
+      content: '';
+      display: block;
+      width: 16px;
+      height: 16px;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23c9f557' d='M13.5 3.5L6 11 2.5 7.5l-1 1L6 13l8.5-8.5z'/%3E%3C/svg%3E") no-repeat center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .plan.popular .plan-features li::before {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23070707' d='M13.5 3.5L6 11 2.5 7.5l-1 1L6 13l8.5-8.5z'/%3E%3C/svg%3E");
+    }
+
+    .plan-btn {
+      display: block;
+      text-align: center;
+      padding: 14px;
+      border-radius: 3px;
+      font-family: var(--display);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: -0.2px;
+      text-decoration: none;
+      border: 1.5px solid;
+      transition: all 0.2s;
+    }
+    .plan-btn-outline {
+      border-color: var(--g300);
+      color: var(--white);
+      background: transparent;
+    }
+    .plan-btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+    .plan-btn-fill {
+      background: var(--black);
+      color: var(--accent);
+      border-color: var(--black);
+    }
+    .plan-btn-fill:hover { background: rgba(0,0,0,0.8); }
+
+    /* ── TESTIMONIALS ── */
+    .testimonials-wrap {
+      margin-top: 72px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .testi {
+      background: var(--g100);
+      border: 1px solid var(--g200);
+      padding: 40px 36px;
+      border-radius: 6px;
+      transition: border-color 0.25s;
+    }
+    .testi:hover { border-color: var(--g300); }
+
+    .testi-stars {
+      display: flex;
+      gap: 4px;
+      margin-bottom: 24px;
+    }
+    .testi-stars span {
+      font-size: 14px;
+      color: var(--accent);
+    }
+
+    .testi-text {
+      font-size: 15px;
+      color: var(--g600);
+      line-height: 1.8;
+      margin-bottom: 28px;
+      font-style: italic;
+    }
+
+    .testi-author {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .testi-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--g200);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--display);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+    .testi-name {
+      font-family: var(--display);
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+    }
+    .testi-role {
+      font-size: 12px;
+      color: var(--g400);
+      margin-top: 2px;
+    }
+
+    /* ── FAQ ── */
+    .faq-wrap {
+      margin-top: 64px;
+      max-width: 760px;
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--g200);
+    }
+
+    .faq-q {
+      width: 100%;
+      background: none;
+      border: none;
+      color: var(--white);
+      font-family: var(--display);
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: -0.4px;
+      text-align: left;
+      padding: 28px 0;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      transition: color 0.2s;
+    }
+    .faq-q:hover { color: var(--accent); }
+
+    .faq-icon {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+      position: relative;
+    }
+    .faq-icon::before, .faq-icon::after {
+      content: '';
+      position: absolute;
+      background: currentColor;
+      border-radius: 2px;
+      transition: all 0.3s var(--ease);
+    }
+    .faq-icon::before { width: 14px; height: 1.5px; top: 50%; left: 50%; transform: translate(-50%,-50%); }
+    .faq-icon::after { width: 1.5px; height: 14px; top: 50%; left: 50%; transform: translate(-50%,-50%); }
+    .faq-item.open .faq-icon::after { transform: translate(-50%,-50%) rotate(90deg); opacity: 0; }
+    .faq-item.open .faq-q { color: var(--accent); }
+
+    .faq-a {
+      font-size: 15px;
+      color: var(--g500);
+      line-height: 1.8;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s var(--ease), padding 0.3s;
+    }
+    .faq-item.open .faq-a {
+      max-height: 400px;
+      padding-bottom: 28px;
+    }
+
+    /* ── CTA BANNER ── */
+    .cta-wrap {
+      margin: 0 48px 120px;
+      background: var(--accent);
+      padding: 88px 80px;
+      position: relative;
+      overflow: hidden;
+      border-radius: 4px;
+    }
+
+    .cta-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0,0,0,0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,0,0,0.06) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+
+    .cta-inner { position: relative; z-index: 1; }
+
+    .cta-wrap h2 {
+      font-family: var(--display);
+      font-size: clamp(36px, 4.5vw, 64px);
+      font-weight: 800;
+      letter-spacing: -2.5px;
+      color: var(--black);
+      line-height: 1.0;
+      max-width: 700px;
+      margin-bottom: 28px;
+    }
+
+    .cta-wrap p {
+      font-size: 16px;
+      color: rgba(0,0,0,0.58);
+      max-width: 480px;
+      margin-bottom: 44px;
+      line-height: 1.7;
+    }
+
+    .btn-dark {
+      background: var(--black);
+      color: var(--accent);
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: -0.2px;
+      padding: 15px 32px;
+      text-decoration: none;
+      border-radius: 3px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-dark:hover { background: var(--g100); transform: translateY(-1px); }
+    .btn-dark svg { transition: transform 0.2s; }
+    .btn-dark:hover svg { transform: translateX(3px); }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 48px;
+      border-top: 1px solid var(--g200);
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+    }
+
+    .footer-logo {
+      font-family: var(--display);
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--white);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+    }
+
+    .footer-copy {
+      font-size: 12px;
+      color: var(--g400);
+      text-align: center;
+      letter-spacing: 0.04em;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: flex-end;
+      gap: 28px;
+      list-style: none;
+    }
+    .footer-links a {
+      font-size: 13px;
+      color: var(--g400);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--white); }
+
+    /* ── KEYFRAMES ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: none; }
+    }
+
+    @keyframes ticker {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1024px) {
+      .services-wrap { grid-template-columns: repeat(2, 1fr); }
+      .process-wrap { grid-template-columns: repeat(2, 1fr); }
+      .why-wrap { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      nav { padding: 0 24px; }
+      .nav-center { display: none; }
+      .nav-text { display: none; }
+      .hamburger { display: flex; }
+      .hero { padding: 100px 24px 60px; }
+      .hero-metrics { grid-template-columns: repeat(2, auto); gap: 24px; }
+      .metric { padding-right: 24px; margin-right: 24px; }
+      .section { padding: 80px 24px; }
+      .services-wrap { grid-template-columns: 1fr; }
+      .pricing-wrap { grid-template-columns: 1fr; }
+      .testimonials-wrap { grid-template-columns: 1fr; }
+      .process-wrap { grid-template-columns: 1fr; }
+      .why-wrap { grid-template-columns: 1fr; }
+      .cta-wrap { margin: 0 24px 80px; padding: 52px 32px; }
+      footer { grid-template-columns: 1fr; gap: 20px; text-align: center; }
+      .footer-links { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="nav-logo">Vanta<span class="nav-logo-dot"></span></a>
+    <ul class="nav-center">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#process">Process</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <div class="nav-right">
+      <a href="#contact" class="nav-text">Contact</a>
+      <a href="#contact" class="nav-btn">Book a Call</a>
+    </div>
+    <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#services" onclick="toggleMenu()">Services</a>
+    <a href="#process" onclick="toggleMenu()">Process</a>
+    <a href="#pricing" onclick="toggleMenu()">Pricing</a>
+    <a href="#faq" onclick="toggleMenu()">FAQ</a>
+    <a href="#contact" class="mobile-cta" onclick="toggleMenu()">Book a Call →</a>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg-grid"></div>
+    <div class="hero-orb"></div>
+    <div class="hero-inner">
+      <div class="hero-eyebrow">
+        <span class="hero-eyebrow-line"></span>
+        Marketing for Staffing & Recruiting Agencies
+      </div>
+
+      <h1 class="hero-h1">
+        Your growth,<br>
+        on <em>autopilot</em><span class="stroke">.</span>
+      </h1>
+
+      <p class="hero-desc">
+        Staffing agencies grow on referrals — until they don't. We build the system that generates inbound leads, LinkedIn presence, and newsletter authority, so your pipeline grows whether the referrals come or not.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#contact" class="btn-solid">
+          Book a Free Audit
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+        <a href="#pricing" class="btn-ghost">
+          View packages
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <path d="M2 7h10M8 3.5L11.5 7 8 10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </div>
+
+      <div class="hero-metrics">
+        <div class="metric">
+          <div class="metric-val">10<sup>+</sup></div>
+          <div class="metric-label">Platforms<br>Covered</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">3<sup>×</sup></div>
+          <div class="metric-label">Faster Than<br>Traditional Agencies</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">60<sup>%</sup></div>
+          <div class="metric-label">Lower Cost vs<br>Standard Agency</div>
+        </div>
+        <div class="metric">
+          <div class="metric-val">48<sup>h</sup></div>
+          <div class="metric-label">To First<br>Deliverable</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TICKER -->
+  <div class="ticker">
+    <div class="ticker-track">
+      <span class="ticker-item"><span class="ticker-dot"></span>SEO &amp; Content Strategy</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>LinkedIn Pipeline Building</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>Social Media — 10 Platforms</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>Cold Email Sequences</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>Competitive Intelligence</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>Newsletter Strategy</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>Keyword Research</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>Prospect Research</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>Monthly Reporting</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>SEO &amp; Content Strategy</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>LinkedIn Pipeline Building</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>Social Media — 10 Platforms</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>Cold Email Sequences</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>Competitive Intelligence</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>Newsletter Strategy</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>Keyword Research</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>Prospect Research</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>Monthly Reporting</span>
+    </div>
+  </div>
+
+  <!-- SERVICES -->
+  <section class="section" id="services">
+    <div class="label reveal">What We Deliver</div>
+    <h2 class="section-h2 reveal">Built specifically<br>for <span class="stroke">recruiting.</span></h2>
+
+    <div class="services-wrap">
+
+      <div class="svc reveal">
+        <div class="svc-icon">
+          <svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="20" cy="20" r="12"/>
+            <path d="M30 30l8 8"/>
+            <path d="M15 20h10M20 15v10"/>
+          </svg>
+        </div>
+        <div class="svc-title">SEO &amp; Content</div>
+        <div class="svc-desc">Full technical audits, keyword gap analysis, and long-form content that ranks. We reverse-engineer what your competitors are winning on — and take it page by page.</div>
+        <div class="svc-tags">
+          <span class="tag">Site Audit</span>
+          <span class="tag">Keyword Research</span>
+          <span class="tag">Content Writing</span>
+        </div>
+        <div class="svc-bar"></div>
+      </div>
+
+      <div class="svc reveal">
+        <div class="svc-icon">
+          <svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="8" width="36" height="28" rx="4"/>
+            <path d="M4 16h36"/>
+            <circle cx="14" cy="28" r="2" fill="currentColor" stroke="none"/>
+            <circle cx="22" cy="28" r="2" fill="currentColor" stroke="none"/>
+            <circle cx="30" cy="28" r="2" fill="currentColor" stroke="none"/>
+          </svg>
+        </div>
+        <div class="svc-title">Social Media</div>
+        <div class="svc-desc">30–60 posts monthly distributed across LinkedIn, Instagram, TikTok, Twitter/X, YouTube, Facebook, Threads, Reddit, Pinterest, and Bluesky. One strategy, ten channels.</div>
+        <div class="svc-tags">
+          <span class="tag">10 Platforms</span>
+          <span class="tag">Content Creation</span>
+          <span class="tag">Scheduling</span>
+        </div>
+        <div class="svc-bar"></div>
+      </div>
+
+      <div class="svc reveal">
+        <div class="svc-icon">
+          <svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 6C13 6 6 13 6 22s7 16 16 16 16-7 16-16"/>
+            <path d="M32 6l6 6-6 6"/>
+            <path d="M38 12H28"/>
+          </svg>
+        </div>
+        <div class="svc-title">Lead Generation</div>
+        <div class="svc-desc">20+ qualified LinkedIn prospects per week. Each one researched — company, pain points, website gaps, pitch angle. Your pipeline fills while you do actual work.</div>
+        <div class="svc-tags">
+          <span class="tag">LinkedIn</span>
+          <span class="tag">Deep Research</span>
+          <span class="tag">PDF Reports</span>
+        </div>
+        <div class="svc-bar"></div>
+      </div>
+
+      <div class="svc reveal">
+        <div class="svc-icon">
+          <svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 10h32l-14 16V36l-4-4V26L6 10z"/>
+          </svg>
+        </div>
+        <div class="svc-title">Cold Email</div>
+        <div class="svc-desc">Data-driven 4-touch sequences built around each prospect's actual situation — not copy-paste templates. We write, send, and manage. You handle the replies that matter.</div>
+        <div class="svc-tags">
+          <span class="tag">Sequences</span>
+          <span class="tag">Personalisation</span>
+          <span class="tag">Deliverability</span>
+        </div>
+        <div class="svc-bar"></div>
+      </div>
+
+      <div class="svc reveal">
+        <div class="svc-icon">
+          <svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="6" y="6" width="32" height="32" rx="3"/>
+            <path d="M14 14h16M14 22h16M14 30h10"/>
+          </svg>
+        </div>
+        <div class="svc-title">Newsletter</div>
+        <div class="svc-desc">An industry-specific newsletter that builds authority and generates inbound leads. Strategy, writing, design, and distribution — fully handled. Industry playbooks, not generic content.</div>
+        <div class="svc-tags">
+          <span class="tag">Written for You</span>
+          <span class="tag">Lead Gen</span>
+          <span class="tag">Authority Building</span>
+        </div>
+        <div class="svc-bar"></div>
+      </div>
+
+      <div class="svc reveal">
+        <div class="svc-icon">
+          <svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 8v8M30 10l-4 7M36 16l-7 4M38 24h-8M36 32l-7-4M30 38l-4-7M22 36v-8M14 38l4-7M8 32l7-4M6 24h8M8 16l7 4M14 10l4 7"/>
+          </svg>
+        </div>
+        <div class="svc-title">Competitor Intel</div>
+        <div class="svc-desc">Monthly briefings mapping exactly what your competitors published, ranked for, and ran. New campaigns spotted before they gain traction. You react faster than they move.</div>
+        <div class="svc-tags">
+          <span class="tag">Monthly Briefing</span>
+          <span class="tag">Gap Analysis</span>
+          <span class="tag">Ranking Moves</span>
+        </div>
+        <div class="svc-bar"></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- WHY US -->
+  <section class="section" style="background: var(--g100); padding-top: 100px; padding-bottom: 100px;" id="why">
+    <div class="label reveal">The Difference</div>
+    <h2 class="section-h2 reveal">We know staffing.<br>We know the <span class="stroke">gaps.</span></h2>
+
+    <div class="why-wrap reveal">
+      <div class="why-item">
+        <div class="why-num">01</div>
+        <div>
+          <div class="why-title">We know how staffing agencies grow.</div>
+          <div class="why-text">Every piece of content, every LinkedIn post, every newsletter topic is built around the staffing agency sales cycle. We know your buyers are hiring managers and HR directors. We know your differentiator is speed and specialisation. We speak their language — you just need to be in front of them consistently.</div>
+        </div>
+      </div>
+      <div class="why-item">
+        <div class="why-num">02</div>
+        <div>
+          <div class="why-title">No referral cap on your growth.</div>
+          <div class="why-text">Most staffing agencies plateau at the referral ceiling. Beyond that, growth requires a real marketing system — one that generates inbound from people who don't know you yet. That's what we build. LinkedIn authority, SEO, newsletters, and outbound sequences working 24/7.</div>
+        </div>
+      </div>
+      <div class="why-item">
+        <div class="why-num">03</div>
+        <div>
+          <div class="why-title">Everything in one system.</div>
+          <div class="why-text">Most businesses hire separate vendors for SEO, social, outreach, and email. We run all four from a single integrated strategy. Your content fuels your SEO. Your SEO fuels your newsletter. Your newsletter fuels your outreach. Everything compounds.</div>
+        </div>
+      </div>
+      <div class="why-item">
+        <div class="why-num">04</div>
+        <div>
+          <div class="why-title">No lock-in. No retainer traps.</div>
+          <div class="why-text">Cancel anytime with 14 days notice. No 6-month minimum. No cancellation fees. We keep clients by being genuinely useful, not by making it painful to leave. Most clients stay because the results compound — not because they're stuck.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="section" id="process">
+    <div class="label reveal">How It Works</div>
+    <h2 class="section-h2 reveal">Active and generating<br>leads in <span class="stroke">seven days.</span></h2>
+
+    <div class="process-wrap reveal">
+      <div class="step">
+        <div class="step-n">01</div>
+        <div class="step-title">Audit &amp; Strategy</div>
+        <div class="step-desc">Within 48 hours of signing, you receive a complete audit: SEO health, keyword gaps, competitor analysis, and a 90-day strategy doc tailored to your business.</div>
+      </div>
+      <div class="step">
+        <div class="step-n">02</div>
+        <div class="step-title">System Build</div>
+        <div class="step-desc">We build your content calendar, outreach lists, email sequences, newsletter templates, and social publishing pipeline before Week 1 ends. Nothing left to set up.</div>
+      </div>
+      <div class="step">
+        <div class="step-n">03</div>
+        <div class="step-title">Daily Execution</div>
+        <div class="step-desc">Content publishes. Leads get researched and sent. Emails go out. SEO improvements roll in. You see the work happening without touching any of it.</div>
+      </div>
+      <div class="step">
+        <div class="step-n">04</div>
+        <div class="step-title">Monthly Report</div>
+        <div class="step-desc">Every metric that moved, every win, every competitor insight, and a clear plan for next month — delivered in a report you'll actually want to read.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="section" id="pricing" style="background: var(--g100); padding-top: 100px; padding-bottom: 100px;">
+    <div class="label reveal">Pricing</div>
+    <h2 class="section-h2 reveal">Flat monthly fee.<br>No <span class="stroke">lock-in.</span></h2>
+
+    <div class="pricing-wrap">
+
+      <div class="plan reveal">
+        <div class="plan-name">Starter</div>
+        <div class="plan-price">
+          <span class="plan-price-curr">$</span>
+          <span class="plan-price-num">1,500</span>
+        </div>
+        <div class="plan-cycle">per month · cancel anytime</div>
+        <div class="plan-line"></div>
+        <ul class="plan-features">
+          <li>Monthly SEO audit + keyword report</li>
+          <li>12 social posts across all platforms</li>
+          <li>Monthly competitor snapshot</li>
+          <li>Monthly performance report</li>
+          <li>Email support</li>
+        </ul>
+        <a href="#contact" class="plan-btn plan-btn-outline">Get Started</a>
+      </div>
+
+      <div class="plan popular reveal">
+        <div class="plan-pill">Most Popular</div>
+        <div class="plan-name">Growth</div>
+        <div class="plan-price">
+          <span class="plan-price-curr">$</span>
+          <span class="plan-price-num">3,000</span>
+        </div>
+        <div class="plan-cycle">per month · cancel anytime</div>
+        <div class="plan-line"></div>
+        <ul class="plan-features">
+          <li>Everything in Starter</li>
+          <li>20 qualified LinkedIn leads/week</li>
+          <li>Bi-weekly newsletter written + sent</li>
+          <li>4-touch cold email sequence</li>
+          <li>30 social posts/month</li>
+          <li>Priority response within 4 hours</li>
+        </ul>
+        <a href="#contact" class="plan-btn plan-btn-fill">Get Started</a>
+      </div>
+
+      <div class="plan reveal">
+        <div class="plan-name">Full Stack</div>
+        <div class="plan-price">
+          <span class="plan-price-curr">$</span>
+          <span class="plan-price-num">5,000</span>
+        </div>
+        <div class="plan-cycle">per month · cancel anytime</div>
+        <div class="plan-line"></div>
+        <ul class="plan-features">
+          <li>Everything in Growth</li>
+          <li>Daily posting — 60+ pieces/month</li>
+          <li>Two SEO articles per week</li>
+          <li>Monthly competitive intel briefing</li>
+          <li>Monthly strategy call</li>
+          <li>Dedicated account lead</li>
+        </ul>
+        <a href="#contact" class="plan-btn plan-btn-outline">Get Started</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="section" id="testimonials">
+    <div class="label reveal">Results</div>
+    <h2 class="section-h2 reveal">What agencies<br>actually <span class="stroke">say.</span></h2>
+
+    <div class="testimonials-wrap">
+
+      <div class="testi reveal">
+        <div class="testi-stars">
+          <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+        </div>
+        <div class="testi-text">"We'd been meaning to fix our LinkedIn and website for two years. Always too busy. Vanta Growth had us ranking for our core [city] staffing keywords in 6 weeks and our LinkedIn went from dead to generating 3–4 real conversations a month. Game changer."</div>
+        <div class="testi-author">
+          <div class="testi-avatar">MR</div>
+          <div>
+            <div class="testi-name">Marcus R.</div>
+            <div class="testi-role">Founder, Tech Staffing Agency</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi reveal">
+        <div class="testi-stars">
+          <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+        </div>
+        <div class="testi-text">"Our newsletter went from 0 to 600 subscribers in 90 days. Two ex-clients re-engaged from the first three issues and placed new reqs. The ROI paid for the service 4x over in month one alone."</div>
+        <div class="testi-author">
+          <div class="testi-avatar">SL</div>
+          <div>
+            <div class="testi-name">Sarah L.</div>
+            <div class="testi-role">Owner, Executive Search Firm</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi reveal">
+        <div class="testi-stars">
+          <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+        </div>
+        <div class="testi-text">"I didn't think content marketing would work for a staffing agency. I was wrong. The LinkedIn posts targeting our niche — manufacturing hiring managers — are getting shared inside our exact target companies. We've had inbound inquiries from people saying they saw our content. Never happened before."</div>
+        <div class="testi-author">
+          <div class="testi-avatar">JT</div>
+          <div>
+            <div class="testi-name">James T.</div>
+            <div class="testi-role">CEO, Industrial Staffing Agency</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq" style="background: var(--g100); padding-top: 100px; padding-bottom: 100px;">
+    <div class="label reveal">FAQ</div>
+    <h2 class="section-h2 reveal">Common<br><span class="stroke">questions.</span></h2>
+
+    <div class="faq-wrap reveal">
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          How quickly will I see results?
+          <span class="faq-icon"></span>
+        </button>
+        <div class="faq-a">You'll see deliverables in the first 48 hours — a full audit, strategy doc, and initial content. Measurable results (rankings, engagement, inbound leads) typically start appearing at 30–45 days. SEO specifically compounds over 90 days, which is why we track monthly and show you the trajectory, not just the current snapshot.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Do I need to review and approve every piece of content?
+          <span class="faq-icon"></span>
+        </button>
+        <div class="faq-a">Your call entirely. Most clients approve everything for the first month, then switch to a monthly preview once they trust the voice. We can operate on full autopilot or keep you in the loop on everything — we work around your preference, not ours.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          What's the difference between you and a traditional agency?
+          <span class="faq-icon"></span>
+        </button>
+        <div class="faq-a">Traditional agencies charge for headcount, then spend most of it on account managers and status calls. We use AI to handle the repeatable execution at scale, which means lower cost and faster output. A typical agency at our price point delivers 4–6 blog posts a month. We deliver 4–6 blog posts, 30+ social posts, weekly lead lists, and a newsletter — same price, 4x the output.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Do you only work with staffing and recruiting agencies?
+          <span class="faq-icon"></span>
+        </button>
+        <div class="faq-a">Primarily staffing, executive search, and recruiting agencies — that's our specialty. Occasionally we work with adjacent businesses like HR consultancies and talent advisory firms. We built the service specifically around the recruiting industry's sales cycle, client relationships, and marketing gaps, so the results are significantly better than a generic agency.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Can I cancel anytime?
+          <span class="faq-icon"></span>
+        </button>
+        <div class="faq-a">Yes. 14 days written notice, no minimum term, no cancellation fees. We don't believe in locking clients in — if we're not delivering value, you should leave. In practice, most clients stay because the output compounds month over month. But the choice is always yours.</div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          What do you need from me to get started?
+          <span class="faq-icon"></span>
+        </button>
+        <div class="faq-a">Just an onboarding questionnaire (30 minutes, done once) and access to your social accounts. We handle everything else from there. No ongoing time commitment required — though we'll always loop you in when strategy decisions need your input.</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="contact">
+    <div class="cta-wrap reveal">
+      <div class="cta-grid"></div>
+      <div class="cta-inner">
+        <h2>Stop capping your growth at referrals.</h2>
+        <p>Book a free 30-minute audit. We'll show you exactly where your agency stands vs your top competitors on LinkedIn, SEO, and content — and map out exactly what we'd do in Month 1. No pitch, no obligation.</p>
+        <a href="https://calendly.com" target="_blank" class="btn-dark">
+          Book Your Free Audit
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <a href="#" class="footer-logo">Vanta<span class="nav-logo-dot" style="width:6px;height:6px;margin-left:3px;top:-2px;position:relative;"></span></a>
+    <p class="footer-copy">© 2026 Vanta Growth · Built for staffing & recruiting agencies.</p>
+    <ul class="footer-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </footer>
+
+  <script>
+    // ── SCROLL REVEAL ──
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.reveal, .reveal-left').forEach((el, i) => {
+      el.style.transitionDelay = `${(i % 4) * 0.08}s`;
+      observer.observe(el);
+    });
+
+    // ── MOBILE MENU ──
+    function toggleMenu() {
+      const h = document.getElementById('hamburger');
+      const m = document.getElementById('mobileMenu');
+      h.classList.toggle('open');
+      m.classList.toggle('open');
+      document.body.style.overflow = m.classList.contains('open') ? 'hidden' : '';
+    }
+
+    // ── FAQ ACCORDION ──
+    function toggleFaq(btn) {
+      const item = btn.closest('.faq-item');
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(el => el.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    }
+
+    // ── NAV SCROLL STATE ──
+    window.addEventListener('scroll', () => {
+      document.querySelector('nav').style.borderBottomColor =
+        window.scrollY > 40 ? 'rgba(255,255,255,0.08)' : 'rgba(255,255,255,0.06)';
+    });
+  </script>
+
+</body>
+</html>
